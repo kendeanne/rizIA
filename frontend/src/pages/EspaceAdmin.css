@@ -1,0 +1,236 @@
+.onglets {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--ligne);
+}
+
+.onglet {
+  background: none;
+  border: none;
+  padding: 10px 4px;
+  margin-right: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--encre-douce);
+  border-bottom: 2px solid transparent;
+}
+
+.onglet.actif {
+  color: var(--riz-vert-fonce);
+  border-bottom-color: var(--riz-vert);
+}
+
+.grille-admin {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .grille-admin {
+    grid-template-columns: 1fr;
+  }
+}
+
+.carte-liste, .carte-formulaire {
+  background: white;
+  border: 1px solid var(--ligne);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.carte-liste h3, .carte-formulaire h3 {
+  font-size: 14px;
+  font-family: var(--police-texte);
+  font-weight: 600;
+  color: var(--encre-douce);
+  margin-bottom: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th {
+  text-align: left;
+  color: var(--encre-douce);
+  font-weight: 600;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ligne);
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid var(--ligne);
+}
+
+.badge-stade {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+  padding: 3px 9px;
+  border-radius: 20px;
+}
+
+.badge-stade-tallage { background: rgba(47, 107, 79, 0.12); color: var(--riz-vert); }
+.badge-stade-montaison { background: rgba(217, 142, 63, 0.15); color: var(--terre); }
+.badge-stade-floraison { background: rgba(196, 69, 59, 0.12); color: var(--alerte); }
+.badge-stade-maturation { background: rgba(91, 107, 98, 0.15); color: var(--encre-douce); }
+
+.suggestion-inline {
+  display: block;
+  font-size: 11px;
+  color: var(--terre);
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+.jours-plantation {
+  color: var(--encre-douce);
+  font-size: 12px;
+}
+
+.ligne-cliquable {
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.ligne-cliquable:hover {
+  background: var(--sol-ombre);
+}
+
+.ligne-detail {
+  background: var(--sol-ombre);
+  padding: 18px 16px !important;
+}
+
+.detail-stade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.detail-stade-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--encre-douce);
+  margin-bottom: 8px;
+}
+
+.detail-stade select {
+  padding: 7px 9px;
+  border: 1px solid var(--ligne);
+  border-radius: 7px;
+  font-size: 13px;
+  background: white;
+}
+
+.historique-stades {
+  min-width: 220px;
+  max-width: 280px;
+}
+
+.historique-stades ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.historique-stades li {
+  font-size: 12px;
+  color: var(--encre-douce);
+  padding: 5px 0;
+  border-bottom: 1px solid var(--ligne);
+}
+
+.badge-role {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 20px;
+  text-transform: capitalize;
+}
+
+.badge-admin {
+  background: rgba(217, 142, 63, 0.15);
+  color: var(--terre);
+}
+
+.badge-agriculteur {
+  background: rgba(47, 107, 79, 0.1);
+  color: var(--riz-vert);
+}
+
+.bouton-supprimer {
+  background: none;
+  border: none;
+  color: var(--alerte);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bouton-supprimer:hover {
+  text-decoration: underline;
+}
+
+.carte-formulaire {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 84px;
+}
+
+.carte-formulaire label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--encre-douce);
+  margin: 10px 0 5px;
+}
+
+.label-note {
+  font-weight: 400;
+  text-transform: none;
+  color: var(--encre-douce);
+  opacity: 0.8;
+}
+
+.carte-formulaire input,
+.carte-formulaire select {
+  padding: 9px 10px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--sol-ombre);
+  font-family: var(--police-texte);
+}
+
+.carte-formulaire .bouton-principal {
+  margin-top: 18px;
+  padding: 10px;
+  background: var(--riz-vert);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.carte-formulaire .bouton-principal:hover {
+  background: var(--riz-vert-fonce);
+}
+
+.carte-formulaire .erreur {
+  color: var(--alerte);
+  font-size: 12px;
+  margin-top: 12px;
+}

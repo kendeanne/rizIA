@@ -1,0 +1,158 @@
+.bouton-retour {
+  background: none;
+  border: none;
+  color: var(--riz-vert);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.detail-sous-titre {
+  color: var(--encre-douce);
+  margin: 4px 0 24px;
+  text-transform: capitalize;
+}
+
+.detail-dates {
+  color: var(--encre-douce);
+  font-size: 13px;
+  margin: 0 0 24px;
+}
+
+.carte-prediction, .carte-graphique {
+  background: white;
+  border: 1px solid var(--ligne);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.carte-prediction h3, .carte-graphique h3 {
+  font-size: 14px;
+  font-family: var(--police-texte);
+  font-weight: 600;
+  color: var(--encre-douce);
+  margin-bottom: 14px;
+}
+
+.prediction-chiffres {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.prediction-valeur {
+  font-family: var(--police-titre);
+  font-size: 42px;
+  font-weight: 600;
+  color: var(--riz-vert-fonce);
+}
+
+.prediction-unite {
+  font-size: 16px;
+  color: var(--encre-douce);
+  margin-left: 6px;
+}
+
+.prediction-chiffres p {
+  color: var(--encre-douce);
+  font-size: 13px;
+  margin: 0;
+}
+
+.prediction-details-secondaires {
+  text-align: right;
+}
+
+.prediction-debit {
+  margin-top: 4px !important;
+  font-size: 12px !important;
+  opacity: 0.8;
+}
+
+@media (max-width: 480px) {
+  .prediction-details-secondaires {
+    text-align: left;
+  }
+}
+
+.prediction-erreur {
+  color: var(--attention);
+  font-size: 14px;
+}
+
+.etat-vide {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--encre-douce);
+}
+
+.etat-vide-detail {
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.erreur {
+  color: var(--alerte);
+  margin-bottom: 16px;
+}
+
+.liste-historique-irrigation {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.historique-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ligne);
+}
+
+.historique-item:last-child {
+  border-bottom: none;
+}
+
+.historique-item-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.historique-statut-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 20px;
+}
+
+.historique-acceptee .historique-statut-badge {
+  background: rgba(47, 107, 79, 0.12);
+  color: var(--riz-vert);
+}
+
+.historique-refusee .historique-statut-badge {
+  background: var(--sol-ombre);
+  color: var(--encre-douce);
+}
+
+.historique-date {
+  font-size: 12px;
+  color: var(--encre-douce);
+}
+
+.historique-volume {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--encre);
+}
+
+.historique-avant-apres {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--encre-douce);
+}

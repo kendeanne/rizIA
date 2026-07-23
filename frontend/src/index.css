@@ -1,0 +1,62 @@
+:root {
+  /* Palette : évoque le paysage rizicole de la vallée du fleuve Sénégal */
+  --sol: #FAF7F0;            /* fond, sable clair */
+  --sol-ombre: #F0EBDF;      /* fond secondaire, cartes */
+  --riz-vert: #2F6B4F;       /* vert paddy, couleur principale */
+  --riz-vert-fonce: #1F4A36;
+  --terre: #D98E3F;          /* ocre, accent */
+  --terre-clair: #F0C784;
+  --encre: #1F2A24;          /* texte principal, presque noir verdâtre */
+  --encre-douce: #5B6B62;    /* texte secondaire */
+  --alerte: #C4453B;         /* humidité critique */
+  --attention: #D98E3F;      /* humidité à surveiller */
+  --ok: #2F6B4F;             /* humidité correcte */
+  --ligne: #DDD5C2;
+
+  --police-titre: "Fraunces", Georgia, serif;
+  --police-texte: "Inter", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--sol);
+  color: var(--encre);
+  font-family: var(--police-texte);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  margin: 0;
+  color: var(--riz-vert-fonce);
+}
+
+button {
+  font-family: var(--police-texte);
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--riz-vert);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

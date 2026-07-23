@@ -1,0 +1,92 @@
+version: "3.8"
+
+services:
+
+  # --- C2 : Broker MQTT (communication) ---
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: rizia-mosquitto
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+    restart: unless-stopped
+
+  # --- C3 : Base time-series ---
+  influxdb:
+    image: influxdb:2.7
+    container_name: rizia-influxdb
+    ports:
+      - "8086:8086"
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=rizia1234
+      - DOCKER_INFLUXDB_INIT_ORG=rizia
+      - DOCKER_INFLUXDB_INIT_BUCKET=mesures_capteurs
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=rizia-dev-token-a-changer
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+    restart: unless-stopped
+
+  # --- C3 : Base relationnelle ---
+  postgres:
+    image: postgres:16
+    container_name: rizia-postgres
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_USER=rizia
+      - POSTGRES_PASSWORD=rizia1234
+      - POSTGRES_DB=rizia_db
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  # --- C1 (simulé) : génère les données capteurs ---
+  simulator:
+    build: ./simulator
+    container_name: rizia-simulator
+    depends_on:
+      - mosquitto
+      - backend
+    environment:
+      - MQTT_HOST=mosquitto
+      - MQTT_PORT=1883
+      - INTERVAL_SECONDS=120  # 2 min, adapté à une démonstration en classe (accéléré : 15min réel -> 2min)
+      - BACKEND_URL=http://backend:8000
+    restart: unless-stopped
+
+  # --- C3 : API + ingestion MQTT -> InfluxDB/Postgres ---
+  backend:
+    build: ./backend
+    container_name: rizia-backend
+    depends_on:
+      - mosquitto
+      - influxdb
+      - postgres
+    ports:
+      - "8000:8000"
+    environment:
+      - MQTT_HOST=mosquitto
+      - MQTT_PORT=1883
+      - INFLUX_URL=http://influxdb:8086
+      - INFLUX_TOKEN=rizia-dev-token-a-changer
+      - INFLUX_ORG=rizia
+      - INFLUX_BUCKET=mesures_capteurs
+      - POSTGRES_DSN=postgresql://rizia:rizia1234@postgres:5432/rizia_db
+    restart: unless-stopped
+
+  # --- C4 : Application web/PWA ---
+  frontend:
+    build: ./frontend
+    container_name: rizia-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"
+    restart: unless-stopped
+
+volumes:
+  influxdb-data:
+  postgres-data:

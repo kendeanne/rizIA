@@ -1,0 +1,89 @@
+.page-connexion {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(217, 142, 63, 0.12), transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(47, 107, 79, 0.12), transparent 40%),
+    var(--sol);
+}
+
+.carte-connexion {
+  width: 100%;
+  max-width: 380px;
+  background: white;
+  border: 1px solid var(--ligne);
+  border-radius: 16px;
+  padding: 40px 32px;
+  box-shadow: 0 20px 50px -20px rgba(31, 42, 36, 0.15);
+}
+
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.marque-icone {
+  font-size: 28px;
+}
+
+.sous-titre {
+  color: var(--encre-douce);
+  margin: 6px 0 28px;
+  font-size: 14px;
+}
+
+.carte-connexion form {
+  display: flex;
+  flex-direction: column;
+}
+
+.carte-connexion label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--encre-douce);
+  margin: 14px 0 6px;
+}
+
+.carte-connexion input {
+  padding: 11px 12px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  font-size: 15px;
+  background: var(--sol-ombre);
+}
+
+.carte-connexion input:focus {
+  border-color: var(--riz-vert);
+}
+
+.bouton-principal {
+  margin-top: 24px;
+  padding: 12px;
+  background: var(--riz-vert);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+
+.bouton-principal:hover:not(:disabled) {
+  background: var(--riz-vert-fonce);
+}
+
+.bouton-principal:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.erreur {
+  color: var(--alerte);
+  font-size: 13px;
+  margin: 14px 0 0;
+}

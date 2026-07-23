@@ -1,0 +1,120 @@
+.pile-notifications {
+  position: fixed;
+  top: 76px;
+  right: 20px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 360px;
+}
+
+.banniere-erreur {
+  background: white;
+  border: 1px solid var(--alerte);
+  border-left: 4px solid var(--alerte);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--alerte);
+  box-shadow: 0 12px 30px -12px rgba(31, 42, 36, 0.25);
+}
+
+.banniere-confirmation {
+  background: white;
+  border: 1px solid var(--riz-vert);
+  border-left: 4px solid var(--riz-vert);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--riz-vert-fonce);
+  box-shadow: 0 12px 30px -12px rgba(31, 42, 36, 0.25);
+  animation: glisser-entree 0.25s ease;
+}
+
+.banniere-notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: white;
+  border: 1px solid var(--terre-clair);
+  border-left: 4px solid var(--terre);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 12px 30px -12px rgba(31, 42, 36, 0.25);
+  animation: glisser-entree 0.25s ease;
+}
+
+@keyframes glisser-entree {
+  from { transform: translateY(-8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.banniere-icone {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.banniere-texte {
+  flex: 1;
+  min-width: 0;
+}
+
+.banniere-titre {
+  margin: 0 0 2px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--encre);
+}
+
+.banniere-detail {
+  margin: 0;
+  font-size: 12px;
+  color: var(--encre-douce);
+}
+
+.banniere-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.banniere-bouton {
+  border: none;
+  border-radius: 7px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.banniere-bouton-accepter {
+  background: var(--riz-vert);
+  color: white;
+}
+
+.banniere-bouton-accepter:hover:not(:disabled) {
+  background: var(--riz-vert-fonce);
+}
+
+.banniere-bouton-refuser {
+  background: var(--sol-ombre);
+  color: var(--encre-douce);
+}
+
+.banniere-bouton-refuser:hover:not(:disabled) {
+  background: var(--ligne);
+}
+
+.banniere-bouton:disabled {
+  opacity: 0.5;
+}
+
+@media (max-width: 640px) {
+  .pile-notifications {
+    left: 12px;
+    right: 12px;
+    max-width: none;
+  }
+}
